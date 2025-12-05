@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job application login form</title>
+</head>
+<body>
+    <h2>Enter your details</h2>
+    
+    <label for="username">Username:</label><br>
+    <input type="text" id="username" name="username"><br><br>
+    
+    <label for="password">Password:</label><br>
+    <input type="password" id="password" name="password"><br><br>
+
+    <label for="date">Date:</label><br>
+    <input type="date" id="date" name="date"><br><br>
+
+    <label for="Age">Age:</label><br>
+    <input type="number" id="Age" name="Age"><br><br>
+    
+    <button id="submitBtn">Submit</button>
+
+    <p id="result"></p>
+
+    <script>
+        document.getElementById("submitBtn").addEventListener("click", function(){
+            
+            let username = document.getElementById("username").value;
+            let password = document.getElementById("password").value;
+            let age=document.getElementById("Age").value;
+            let date=document.getElementById("date").value;
+
+            if(username === "" || password === ""||age==="" || date===""){
+                document.getElementById("result").innerText = "Please fill all the details";
+                return;
+            }
+
+            document.getElementById("result").innerText =
+            "Login Successful!\nUsername: " + username + "\nPassword: " + password + "\nAge: " + age+"\n Date :"+date;
+        });
+    </script>
+</body>
+</html>
